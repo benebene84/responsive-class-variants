@@ -36,39 +36,39 @@ rcv works very well with tailwindcss but it can be used with any CSS solution.
 
 ```ts
 const getButtonVariants = rcv({
-  base: "px-4 py-2 rounded",
-  variants: {     
-    intent: {
-       primary: "bg-blue-500 text-white",
-       secondary: "bg-gray-200 text-gray-800"
-     },
-     size: {
-       small: "text-sm",
-       large: "text-lg"
-     },
-     disabled: {
-       true: "opacity-50 cursor-not-allowed"
-     },
-     error: {
-       true: "bg-red-500 text-white"
-     }
-   },
-   compoundVariants: [
-     {
-       disabled: true,
-       error: true,
-       className: "opacity-50 cursor-not-allowed"
-     }
-   ]
- });
+	base: "px-4 py-2 rounded",
+	variants: {
+		intent: {
+			primary: "bg-blue-500 text-white",
+			secondary: "bg-gray-200 text-gray-800",
+		},
+		size: {
+			small: "text-sm",
+			large: "text-lg",
+		},
+		disabled: {
+			true: "opacity-50 cursor-not-allowed",
+		},
+		error: {
+			true: "bg-red-500 text-white",
+		},
+	},
+	compoundVariants: [
+		{
+			disabled: true,
+			error: true,
+			className: "opacity-50 cursor-not-allowed",
+		},
+	],
+});
 
- // Usage:
- getButtonVariants({ intent: "primary", size: "large", disabled: true })
- // Or with responsive values:
- getButtonVariants({ intent: { initial: "primary", md: "secondary" } })
- // You can also pass additional classes via className or class:
- getButtonVariants({ intent: "primary", className: "my-custom-class" })
- getButtonVariants({ intent: "primary", class: "my-custom-class" }) // For Svelte, Vue, SolidJS
+// Usage:
+getButtonVariants({ intent: "primary", size: "large", disabled: true });
+// Or with responsive values:
+getButtonVariants({ intent: { initial: "primary", md: "secondary" } });
+// You can also pass additional classes via className or class:
+getButtonVariants({ intent: "primary", className: "my-custom-class" });
+getButtonVariants({ intent: "primary", class: "my-custom-class" }); // For Svelte, Vue, SolidJS
 ```
 
 ### Slots (Multi-Part Components):
@@ -232,30 +232,30 @@ const { base, title } = getCardVariants();
 
 ```ts
 const getButtonVariants = rcv({
-  base: "btn",
-  variants: {
-    intent: {
-      primary: "btn--primary",
-      secondary: "btn--secondary"
-    },
-    size: {
-      small: "btn--sm",
-      large: "btn--lg"
-    },
-    disabled: {
-      true: "btn--disabled"
-    },
-    error: {
-      true: "btn--error"
-    }
-  },
-  compoundVariants: [
-    {
-      disabled: true,
-      error: true,
-      className: "btn--disabled--error"
-    }
-  ]
+	base: "btn",
+	variants: {
+		intent: {
+			primary: "btn--primary",
+			secondary: "btn--secondary",
+		},
+		size: {
+			small: "btn--sm",
+			large: "btn--lg",
+		},
+		disabled: {
+			true: "btn--disabled",
+		},
+		error: {
+			true: "btn--error",
+		},
+	},
+	compoundVariants: [
+		{
+			disabled: true,
+			error: true,
+			className: "btn--disabled--error",
+		},
+	],
 });
 ```
 
@@ -263,23 +263,23 @@ Because of the tailwind JIT compiler, you need to make sure, that all possible c
 
 ```ts
 const SIZES = {
- sm: {
-   sm: "sm:text-sm",
-   lg: "sm:text-lg"
- },
- md: {
-   sm: "md:text-sm",
-   lg: "md:text-lg"
- },
- lg: {
-   sm: "lg:text-sm",
-   lg: "lg:text-lg"
- },
- xl: {
-   sm: "xl:text-sm",
-   lg: "xl:text-lg"
- }
-}
+	sm: {
+		sm: "sm:text-sm",
+		lg: "sm:text-lg",
+	},
+	md: {
+		sm: "md:text-sm",
+		lg: "md:text-lg",
+	},
+	lg: {
+		sm: "lg:text-sm",
+		lg: "lg:text-lg",
+	},
+	xl: {
+		sm: "xl:text-sm",
+		lg: "xl:text-lg",
+	},
+};
 ```
 
 The structure doesn't really matter, the classes just need to be in the compiled javascript to be picked up by the JIT compiler.
@@ -294,18 +294,18 @@ Pass a `const` tuple so responsive props are inferred for `initial` plus those k
 
 ```ts
 const getButtonVariants = rcv({
-  base: "px-4 py-2 rounded",
-  breakpoints: ["mobile", "tablet", "desktop"] as const,
-  variants: {
-    intent: {
-      primary: "bg-blue-500 text-white",
-      secondary: "bg-gray-200 text-gray-800"
-    }
-  }
+	base: "px-4 py-2 rounded",
+	breakpoints: ["mobile", "tablet", "desktop"] as const,
+	variants: {
+		intent: {
+			primary: "bg-blue-500 text-white",
+			secondary: "bg-gray-200 text-gray-800",
+		},
+	},
 });
 
 getButtonVariants({
-  intent: { initial: "primary", mobile: "secondary", desktop: "primary" }
+	intent: { initial: "primary", mobile: "secondary", desktop: "primary" },
 });
 ```
 
@@ -319,17 +319,17 @@ Same typing effect by passing the tuple to `createRcv` once (also type-only for 
 const rcv = createRcv(["mobile", "tablet", "desktop"]);
 
 const getButtonVariants = rcv({
-  base: "px-4 py-2 rounded",
-  variants: {
-    intent: {
-      primary: "bg-blue-500 text-white",
-      secondary: "bg-gray-200 text-gray-800"
-    }
-  }
+	base: "px-4 py-2 rounded",
+	variants: {
+		intent: {
+			primary: "bg-blue-500 text-white",
+			secondary: "bg-gray-200 text-gray-800",
+		},
+	},
 });
 
 getButtonVariants({
-  intent: { initial: "primary", mobile: "secondary", desktop: "primary" }
+	intent: { initial: "primary", mobile: "secondary", desktop: "primary" },
 });
 ```
 
@@ -340,7 +340,9 @@ Custom breakpoints work with the slots API as well—add `breakpoints: [...] as 
 You can pass an optional onComplete callback to the createRcv function. This callback will be called with the generated classes. Helpful if you want to pass your classes to a library like tailwind Merge.
 
 ```ts
-const rcv = createRcv(['mobile', 'tablet', 'desktop'], (classes) => twMerge(classes));
+const rcv = createRcv(["mobile", "tablet", "desktop"], (classes) =>
+	twMerge(classes),
+);
 ```
 
 ## Using `class` vs `className`
@@ -354,29 +356,37 @@ Both props work identically and can even be used together (they will be merged):
 
 ```ts
 // React style
-getButtonVariants({ intent: "primary", className: "extra-class" })
+getButtonVariants({ intent: "primary", className: "extra-class" });
 
-// Svelte/Vue/SolidJS style  
-getButtonVariants({ intent: "primary", class: "extra-class" })
+// Svelte/Vue/SolidJS style
+getButtonVariants({ intent: "primary", class: "extra-class" });
 
 // Both can be used together (merged)
-getButtonVariants({ intent: "primary", className: "from-react", class: "from-other" })
+getButtonVariants({
+	intent: "primary",
+	className: "from-react",
+	class: "from-other",
+});
 // Result includes both "from-react" and "from-other"
 ```
 
 In compound variants with slots, both `class` and `className` accept either:
+
 - A **string**: Applied to all slots when the compound variant matches
 - A **slot mapping object**: Applied to specific slots
 
 ```ts
 compoundVariants: [
-  // String - applies to all slots
-  { variant: "outlined", className: "border" },
-  
-  // Object - targets specific slots (works with both class and className)
-  { variant: "filled", class: { root: "bg-blue-500", title: "text-white" } },
-  { variant: "special", className: { root: "special-root", title: "special-title" } },
-]
+	// String - applies to all slots
+	{ variant: "outlined", className: "border" },
+
+	// Object - targets specific slots (works with both class and className)
+	{ variant: "filled", class: { root: "bg-blue-500", title: "text-white" } },
+	{
+		variant: "special",
+		className: { root: "special-root", title: "special-title" },
+	},
+];
 ```
 
 ## Typescript helpers
@@ -387,10 +397,10 @@ If you use the default breakpoints (`sm`, `md`, `lg`, `xl`), you can use the `Re
 
 ```ts
 type ButtonProps = {
-  intent: "primary" | "secondary";
-  size: ResponsiveValue<"sm" | "lg">;
-  disabled: boolean;
-  error: boolean;
+	intent: "primary" | "secondary";
+	size: ResponsiveValue<"sm" | "lg">;
+	disabled: boolean;
+	error: boolean;
 };
 ```
 
